@@ -84,7 +84,7 @@ export interface Window {
 
   /**
    * Make this window key and order it to the front. Also activates the
-   * bike application.
+   * bike application. No-op once the window is closed.
    */
   activate(): void
 }

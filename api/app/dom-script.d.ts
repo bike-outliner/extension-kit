@@ -26,10 +26,12 @@ import { Disposable, URL } from './system'
 import { Rect } from '../core/geometry'
 import { DOMProtocol } from '../core/dom-protocol'
 
-/** Lifecycle events sent by Bike when hosting a sheet. */
+/** Lifecycle events sent by Bike when hosting a sheet. `bike:dismissed` is
+ *  sent when the user closes the sheet; the handle is then disposed. */
 export type SheetEvent = { type: 'bike:dismissed' }
 
-/** Lifecycle events sent by Bike when hosting a panel. */
+/** Lifecycle events sent by Bike when hosting a panel. `bike:dismissed` is
+ *  sent when the user closes the panel; the handle is then disposed. */
 export type PanelEvent = { type: 'bike:dismissed' }
 
 /**
@@ -73,6 +75,9 @@ export interface SheetOptions {
  * - `'inspector'` — small, auxiliary. true / false / true. The default role.
  * - `'utility'` — medium, tool-like. true / false / true.
  * - `'window'` — full, document-like. false / true / false.
+ *
+ * Esc closes `'inspector'` and `'utility'` panels unless the page calls
+ * `preventDefault()` on the keydown. `'window'` panels ignore Esc.
  */
 export type PanelRole = 'inspector' | 'utility' | 'window'
 
@@ -108,7 +113,7 @@ export type PanelHandle<P extends DOMProtocol = DOMProtocol> =
   DOMScriptHandle<{ toDOM: P['toDOM']; toApp: P['toApp'] | PanelEvent }> & {
     /**
      * Make the panel window key and order it to the front. Also
-     * activates the bike application.
+     * activates the bike application. No-op once the panel is closed.
      */
     activate(): void
 
