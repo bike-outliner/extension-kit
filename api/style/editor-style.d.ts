@@ -208,8 +208,10 @@ export interface EditorSettings {
   writingFocusMode?: WritingFocusMode
   /** Typewriter mode (0-1)  */
   typewriterMode?: number
-  /** Body font  */
+  /** Body font, zoomed  */
   font: Font
+  /** View ▸ Zoom: `font`'s size over the Settings size; 1 at Actual Size  */
+  fontZoom: number
   /** Line width (characters)  */
   lineWidth?: number
   lineHeightMultiple: number
