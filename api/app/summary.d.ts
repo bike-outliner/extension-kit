@@ -8,6 +8,10 @@ import { AttributeType } from './attribute'
  * queries. `where` selects contributing rows, `value` is each one's
  * contribution, `reduce` combines them over `axis`.
  *
+ * A `descendant` or `descendant-or-self` summary can also be read over
+ * `self`, `child`, `descendant` or `descendant-or-self`, at no extra cost:
+ * `summary("name", "descendant")`. Other axes read null.
+ *
  * A typed summary declares `type` and reduces in that wire encoding, emitting
  * its result in the same encoding — so badges, queries, and row attributes can
  * all read it. The type also decides which reduces are meaningful: registration
