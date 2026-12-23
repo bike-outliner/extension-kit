@@ -17,6 +17,7 @@ npx bike-ext clean             # Remove build output
 npm run build-runtime          # Build React runtime (runtime/)
 npm run watch-runtime          # Watch React runtime
 npm run check-api              # Typecheck api/*.d.ts WITH lib check (this repo only)
+npm test                       # Test bike-ext itself (no Bike needed)
 ```
 
 Extension projects have no separate typecheck command — typechecking runs automatically during

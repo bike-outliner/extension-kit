@@ -19,7 +19,8 @@
   "scripts": {
     "build-runtime": "node bin/bike-ext.mjs build-runtime",
     "watch-runtime": "node bin/bike-ext.mjs watch-runtime",
-    "check-api": "tsc -p api/app/tsconfig.json && tsc -p api/dom/tsconfig.json && tsc -p api/style/tsconfig.json"
+    "check-api": "tsc -p api/app/tsconfig.json && tsc -p api/dom/tsconfig.json && tsc -p api/style/tsconfig.json",
+    "test": "node --test \"test/*.test.mjs\""
   },
   "dependencies": {
     "@types/react": "^19.2.14",
